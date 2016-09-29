@@ -3,7 +3,7 @@ Tracy Allen wrote an excellent article: [De-construction of the Shinyei PPD42NS 
 Pinout:
 
 Pin | Function
-:--- | :---
+:--: | :---
 1  | Ground
 2  | P2 (output)
 3  | 5V
