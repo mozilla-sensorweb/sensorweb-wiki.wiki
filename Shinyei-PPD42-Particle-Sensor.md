@@ -10,8 +10,11 @@ Pin | Function
 4  | P1 (output)
 5  | Threshold voltage for P2
 
-Pin 5 is closest to the corner of the board (and there is a 5 printed on both sides of the board near pin 5)
+Pin 5 is closest to the corner of the board (and there is a 5 printed on both sides of the board near pin 5). Note that the color codes of the 5 cable wire I got with my sensor don't match up with the sensor (i.e. Black isn't ground and red isn't 5V).
 
 Datasheets / Information
 * [Seeed Studio](http://www.mouser.com/ds/2/744/Seeed_101020012-838657.pdf)
 * [Grove](http://wiki.seeedstudio.com/wiki/Grove_-_Dust_sensor)
+* [Building Pickle - the networked PM2.5 monitor - Part 1](https://indiaairquality.com/2014/09/28/building-pickle-the-networked-pm2-5-monitor-part-1/)
+* [Building Pickle Jr. – the low-cost networked PM2.5 monitor - Part 2](https://indiaairquality.com/2014/12/14/building-pickle-jr-the-low-cost-networked-pm2-5-monitor-part-2/)
+* [Measuring the Pickle Jr. – a modified PPD42 with an attached fan.](https://indiaairquality.com/2014/12/14/measuring-the-pickle-jr-a-modified-ppd42-with-an-attached-fan/)
