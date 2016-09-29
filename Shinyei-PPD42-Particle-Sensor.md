@@ -18,3 +18,4 @@ Datasheets / Information
 * [Building Pickle - the networked PM2.5 monitor - Part 1](https://indiaairquality.com/2014/09/28/building-pickle-the-networked-pm2-5-monitor-part-1/)
 * [Building Pickle Jr. – the low-cost networked PM2.5 monitor - Part 2](https://indiaairquality.com/2014/12/14/building-pickle-jr-the-low-cost-networked-pm2-5-monitor-part-2/)
 * [Measuring the Pickle Jr. – a modified PPD42 with an attached fan.](https://indiaairquality.com/2014/12/14/measuring-the-pickle-jr-a-modified-ppd42-with-an-attached-fan/)
+* [Testing the Shinyei PPD42NS](http://irq5.io/2013/07/24/testing-the-shinyei-ppd42ns/)
