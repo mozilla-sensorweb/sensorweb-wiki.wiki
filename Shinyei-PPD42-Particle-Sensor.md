@@ -11,3 +11,14 @@ Pinout:
 |5  || Threshold voltage for P2
 |}
 
+{|
+|Orange
+|Apple
+|-
+|Bread
+|Pie
+|-
+|Butter
+|Ice cream 
+|}
+
