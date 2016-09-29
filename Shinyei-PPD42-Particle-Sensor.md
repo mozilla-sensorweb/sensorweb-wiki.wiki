@@ -13,5 +13,5 @@ Pin | Function
 Pin 5 is closest to the corner of the board (and there is a 5 printed on both sides of the board near pin 5)
 
 Datasheets / Information
-[Seeed Studio](http://www.mouser.com/ds/2/744/Seeed_101020012-838657.pdf)
-[Grove](http://wiki.seeedstudio.com/wiki/Grove_-_Dust_sensor)
+* [Seeed Studio](http://www.mouser.com/ds/2/744/Seeed_101020012-838657.pdf)
+* [Grove](http://wiki.seeedstudio.com/wiki/Grove_-_Dust_sensor)
