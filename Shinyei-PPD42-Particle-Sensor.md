@@ -15,6 +15,8 @@ Pin 5 is closest to the corner of the board (and there is a 5 printed on both si
 The P1 output is used to measure particles between 1um and 10um.
 The P2 output (with the threshold pin unconnected) is used to measure particles between 2.5um and 10um.
 
+This particular sensor uses a heater resistor to induce airflow, and requires that the sensor be oriented vertically (with the connector at the bottom and the metal portion at the top). Based on some information (see Pickle discussions below) using a fan provides better data.
+
 Datasheets / Information
 * [Seeed Studio](http://www.mouser.com/ds/2/744/Seeed_101020012-838657.pdf)
 * [Grove](http://wiki.seeedstudio.com/wiki/Grove_-_Dust_sensor)
