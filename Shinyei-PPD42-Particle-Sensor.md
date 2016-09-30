@@ -17,6 +17,8 @@ The P2 output (with the threshold pin unconnected) is used to measure particles 
 
 This particular sensor uses a heater resistor to induce airflow, and requires that the sensor be oriented vertically (with the connector at the bottom and the metal portion at the top). Based on some information (see Pickle discussions below) using a fan provides better data.
 
+To read the sensor, the total time that the P1 or P2 signal is low (measured in microsends) is used to determine particle concentrations.
+
 Datasheets / Information
 * [Seeed Studio](http://www.mouser.com/ds/2/744/Seeed_101020012-838657.pdf)
 * [Grove](http://wiki.seeedstudio.com/wiki/Grove_-_Dust_sensor)
