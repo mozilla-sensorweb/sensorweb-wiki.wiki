@@ -1,16 +1,16 @@
 Tracy Allen wrote an excellent article: [De-construction of the Shinyei PPD42NS dust sensor](http://takingspace.org/wp-content/uploads/ShinyeiPPD42NS_Deconstruction_TracyAllen.pdf) which describes how the sensor works and includes a schematic.
 
-Pinout:
+![Photo of PPD42](https://github.com/mozilla-sensorweb/sensorweb-wiki/blob/master/photos/ppd42.jpg)
 
-Pin | Function
-:--: | :---
-1  | Ground
-2  | P2 (output)
-3  | 5V
-4  | P1 (output)
-5  | Threshold voltage for P2
+Pin | Function | Wire color (in picture above)
+:--: | :--- | :---
+1  | Ground | Green
+2  | P2 (output) | White
+3  | 5V | Yellow
+4  | P1 (output) | Black
+5  | Threshold voltage for P2 | Red
 
-Pin 5 is closest to the corner of the board (and there is a 5 printed on both sides of the board near pin 5). Note that the color codes of the 5 cable wire I got with my sensor don't match up with the sensor (i.e. Black isn't ground and red isn't 5V).
+Pin 5 is closest to the corner of the board (and there is a 5 printed on both sides of the board near pin 5). Note the colors in the photo above are different from the wire colors available from other sources (like Grove).
 
 The P1 output is used to measure particles between 1um and 10um.
 The P2 output (with the threshold pin unconnected) is used to measure particles between 2.5um and 10um.
