@@ -42,7 +42,7 @@ Compile the project:
 mbed compile
 ```
 
-##Satrt terminal program
+##Start terminal program
 Connect the USB port (CN1 labelled USB_PWR) and start a terminal emulator. You may need to make your user be a member of the dialout group. Connect to /dev/ttyACM0 at 115200 baud (9600 baud if you didn't edit main.cpp).
 
 ##Flash image
