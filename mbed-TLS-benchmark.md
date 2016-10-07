@@ -46,6 +46,13 @@ I found this page: https://developer.mbed.org/teams/mbed-os-examples/code/mbed-o
   RSA-2048                 :    1827 ms/private
   RSA-4096                 :     182 ms/ public
   RSA-4096                 :   10099 ms/private
+  ECDSA                    : hung - no results
+  ECDHE-secp384r1          :    1806 ms/handshake
+  ECDHE-secp256r1          :    1159 ms/handshake
+  ECDHE-Curve25519         :     966 ms/handshake
+  ECDH-secp384r1           :     891 ms/handshake
+  ECDH-secp256r1           :     566 ms/handshake
+  ECDH-Curve25519          :     500 ms/handshake
 ```
 
 ##NUCLEO_446RE - 180 MHz Cortex M4
