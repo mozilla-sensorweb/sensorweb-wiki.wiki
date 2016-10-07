@@ -81,7 +81,9 @@ There are some other basic things that we need to do for any cloud service.
 * Backoff protocol
 * Load tests
 * Proper logging
+* Cache
 * Telemetry
+* Load balance strategy. We will be periodically receiving requests from sensor stations every X seconds. We should implement a load balance strategy to spread sensor requests in different temporal windows.
 
 ### Unknowns
 
