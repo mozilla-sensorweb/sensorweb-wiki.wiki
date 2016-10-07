@@ -1,5 +1,28 @@
 I found this page: https://developer.mbed.org/teams/mbed-os-examples/code/mbed-os-example-tls-benchmark/ which runs a benchmark for various cryptographic algorithms.
 
+##NUCLEO_F091RC - 48 MHz Cortex M0
+```
+  SHA-256                  :        397 Kb/s,          0 cycles/byte
+  SHA-512                  :        188 Kb/s,          0 cycles/byte
+  AES-CBC-128              :        360 Kb/s,          0 cycles/byte
+  AES-CBC-192              :        313 Kb/s,          0 cycles/byte
+  AES-CBC-256              :        276 Kb/s,          0 cycles/byte
+  AES-GCM-128              :        160 Kb/s,          0 cycles/byte
+  AES-GCM-192              :        150 Kb/s,          0 cycles/byte
+  AES-GCM-256              :        141 Kb/s,          0 cycles/byte
+  AES-CCM-128              :        165 Kb/s,          0 cycles/byte
+  AES-CCM-192              :        145 Kb/s,          0 cycles/byte
+  AES-CCM-256              :        129 Kb/s,          0 cycles/byte
+  CTR_DRBG (NOPR)          :        287 Kb/s,          0 cycles/byte
+  CTR_DRBG (PR)            :        207 Kb/s,          0 cycles/byte
+  HMAC_DRBG SHA-256 (NOPR) :         48 Kb/s,          0 cycles/byte
+  HMAC_DRBG SHA-256 (PR)   :         42 Kb/s,          0 cycles/byte
+  RSA-2048                 :     173 ms/ public
+  RSA-2048                 :  FAILED: RSA - The private key operation failed : BIGNUM - Memory allocation failed
+  RSA-4096                 :  FAILED: RSA - The public key operation failed : BIGNUM - Memory allocation failed
+  RSA-4096                 :  FAILED: RSA - The private key operation failed : BIGNUM - Memory allocation failed
+```
+
 ##NUCLEO_F303RE - 72 MHz Cortex M4
 ```
   SHA-256                  :       1054 Kb/s,         66 cycles/byte
