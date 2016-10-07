@@ -21,6 +21,8 @@ I found this page: https://developer.mbed.org/teams/mbed-os-examples/code/mbed-o
   RSA-2048                 :  FAILED: RSA - The private key operation failed : BIGNUM - Memory allocation failed
   RSA-4096                 :  FAILED: RSA - The public key operation failed : BIGNUM - Memory allocation failed
   RSA-4096                 :  FAILED: RSA - The private key operation failed : BIGNUM - Memory allocation failed
+  ECDSA                    : hung - no results
+  ECDH                     : hung - no results
 ```
 
 ##NUCLEO_F303RE - 72 MHz Cortex M4
@@ -67,6 +69,13 @@ I found this page: https://developer.mbed.org/teams/mbed-os-examples/code/mbed-o
   RSA-2048                 :     644 ms/private
   RSA-4096                 :      64 ms/ public
   RSA-4096                 :    3595 ms/private
+  ECDSA                    : hung - no results
+  ECDHE-secp384r1          :     636 ms/handshake
+  ECDHE-secp256r1          :     426 ms/handshake
+  ECDHE-Curve25519         :     348 ms/handshake
+  ECDH-secp384r1           :     314 ms/handshake
+  ECDH-secp256r1           :     208 ms/handshake
+  ECDH-Curve25519          :     179 ms/handshake
 ```
 
 ##NUCLEO_746ZG - 216 MHz Cortex M7
@@ -90,4 +99,11 @@ I found this page: https://developer.mbed.org/teams/mbed-os-examples/code/mbed-o
   RSA-2048                 :     326 ms/private
   RSA-4096                 :      32 ms/ public
   RSA-4096                 :    1793 ms/private
+  ECDSA                    : hung - no results
+  ECDHE-secp384r1          :     412 ms/handshake
+  ECDHE-secp256r1          :     292 ms/handshake
+  ECDHE-Curve25519         :     233 ms/handshake
+  ECDH-secp384r1           :     203 ms/handshake
+  ECDH-secp256r1           :     142 ms/handshake
+  ECDH-Curve25519          :     118 ms/handshake
 ```
