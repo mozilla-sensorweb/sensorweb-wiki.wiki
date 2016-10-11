@@ -94,13 +94,40 @@ simpler approach.
 
 ## Service cost estimate
 
-### Requests per second
+### Requests per second (RPS)
 #### Sensor stations
-TBD
+We will know exactly the number of active sensor stations that we have at any given time. And we will know as well the desired refresh rate for sensors observations. With these two values and assuming that we can spread the number of sensor stations requests along the ideal refresh rate as suggested bellow, we will get an almost constant number of requests per second, that can be calculated just by dividing the number of sensors between its desired refresh rate. So, for example, for 10K sensors with a refresh rate of 20 seconds, we will get **~500 requests per second**.
+
+Sensor stations will be using the SensorThings API to push their observations to the cloud. Looking at SensorUp's playground requests
+
+```ssh
+POST /st-playground/proxy/v1.0/Datastreams(275878)/Observations HTTP/1.1
+Host: pg-api.sensorup.com
+Accept: application/json, text/javascript, */*; q=0.01
+Accept-Language: en-US,en;q=0.5
+Accept-Encoding: gzip, deflate, br
+Referer: https://pg.sensorup.com/datastream.html?datastreamId=275878
+Content-Type: application/json
+St-P-Session-Token: XXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXX
+Content-Length: 59
+Cache-Control: no-cache
+
+{"phenomenonTime":"2016-10-11T14:04:28.685Z","result":"25"}
+```
+
+The above request has a header of 0.556KB and a body of 0.333KB. Apart from the PM2.5 sensor air quality readings we want to get humidity and temperature. So let's say that each observation request takes ~1KB. These requests generates a response of size ~2.62KB (0.333KB for the body and 2.29KB for the headers) that we can round to ~3KB. 
+If we take the number of RPS described above (~500 RPS) we get:
+
+* Data transfer in: ~13.5GB/month
+* Data transfer out: ~40.5GB/month
+
 #### Users
 TBD
 
 ### Storage cost per user
+TBD
+
+### AWS cost simulation
 TBD
 
 ## Strategies to reduce the number of requests per second
@@ -109,7 +136,7 @@ Given that we control part of the clients that will be making requests to our cl
 ### Sensor stations
 * Sensor stations may implement different strategies to limit the number of requests to the SW services. For example, a sensor station may choose to batch observations during night time or if no change is found with respect to a previous observation.
 
-* The cloud service may also implement a protocol to balance the load by spreading the number of requests coming from sensor stations in time. Because we know the number of active sensor stations at any given time and we know the ideal refresh rate, we can create and provide different time windows for different sensor stations to make their requests. This way we will avoid the worst case scenario where all the sensor stations push their observation data at the same exact time. For example, let's say that we expect to have 1K active sensor stations. And we want to get observations every 20 seconds. We will be creating for example 5 different windows for observations. Each sensor station will need to ask to the cloud service for one of these time windows to push its observations. With these numbers, if we follow this protocol, we would be constantly receiving 50 requests every second.
+* The cloud service may also implement a protocol to balance the load by spreading the number of requests coming from sensor stations in time. Because we know the number of active sensor stations at any given time and we know the ideal refresh rate, we can create and provide different time windows for different sensor stations to make their requests. This way we will avoid traffic spikes caused by sensor stations or the worst case scenario where all the sensor stations push their observation data at a exact time. For example, let's say that we expect to have 1K active sensor stations. And we want to get observations every 20 seconds. We will be creating 1k different windows of 20 milliseconds each for sensor observations. Each sensor station will need to ask to the cloud service for one of these time windows to push its observations. With these numbers, if we follow this protocol, we will be constantly receiving ~50 sensor stations observations every second. Note that for low refresh rates (< 2 or 3 seconds) and/or low number of active sensors it may not make sense to implement something like this.
 
 * While sensor stations may batch requests or have a very high refresh rate, we still want to provide close to real time data. To achieve that, the cloud service could request a sensor station to send its latest queued observations by sending a push notification (via [MQTT](http://mqtt.org/)?).
 
