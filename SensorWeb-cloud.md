@@ -21,7 +21,7 @@ SensorUp's API sandbox.
 
 ### SensorThings API test suite implementation.
 
-There's a specification for a suite of conformance tests. It would be great to have
+There's a [specification](http://opengeospatial.github.io/ets-sta10/) for a suite of conformance tests. It would be great to have
 them in place before starting the work in our own SensorThings API implementation.
 And it makes sense to have them after building the SensorUp sandbox wrapper, so we
 can test our own tests.
@@ -91,3 +91,27 @@ This still concerns me. If we want to have data privacy, I think we need somethi
 like what I suggest [here](https://github.com/mozilla-sensorweb/sensorweb-server/blob/master/doc/security.md#5-privacy-issues-storing-user-locations). We will need to check with rfkelly how much effort would
 be required to implement something like that or if he can think of an alternative and
 simpler approach.
+
+## Service cost estimate
+
+### Requests per second
+#### Sensor stations
+TBD
+#### Users
+TBD
+
+### Storage cost per user
+TBD
+
+## Strategies to reduce the number of requests per second
+Given that we control part of the clients that will be making requests to our cloud services, we can implement some strategies to reduce the number of these requests.
+
+### Sensor stations
+* Sensor stations may implement different strategies to limit the number of requests to the SW services. For example, a sensor station may choose to batch observations during night time or if no change is found with respect to a previous observation.
+
+* The cloud service may also implement a protocol to balance the load by spreading the number of requests coming from sensor stations in time. Because we know the number of active sensor stations at any given time and we know the ideal refresh rate, we can create and provide different time windows for different sensor stations to make their requests. This way we will avoid the worst case scenario where all the sensor stations push their observation data at the same exact time. For example, let's say that we expect to have 1K active sensor stations. And we want to get observations every 20 seconds. We will be creating for example 5 different windows for observations. Each sensor station will need to ask to the cloud service for one of these time windows to push its observations. With these numbers, if we follow this protocol, we would be constantly receiving 50 requests every second.
+
+* While sensor stations may batch requests or have a very high refresh rate, we still want to provide close to real time data. To achieve that, the cloud service could request a sensor station to send its latest queued observations by sending a push notification (via [MQTT](http://mqtt.org/)?).
+
+### Web app.
+* The SW web app can implement offline support (via [Service Workers](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API) and [Cache](https://developer.mozilla.org/en-US/docs/Web/API/Cache) APIs) to reduce the number of requests required to the cloud service.
