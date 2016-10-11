@@ -118,8 +118,8 @@ Cache-Control: no-cache
 The above request has a header of 0.556KB and a body of 0.333KB. Apart from the PM2.5 sensor air quality readings we want to get humidity and temperature. So let's say that each observation request takes ~1KB. These requests generates a response of size ~2.62KB (0.333KB for the body and 2.29KB for the headers) that we can round to ~3KB. 
 If we take the number of RPS described above (~500 RPS) we get:
 
-* Data transfer in: ~13.5GB/month
-* Data transfer out: ~40.5GB/month
+* **Data transfer in: ~13.5GB/month**
+* **Data transfer out: ~40.5GB/month**
 
 #### Users
 TBD
