@@ -96,7 +96,7 @@ simpler approach.
 
 ### Requests per second (RPS)
 #### Sensor stations requests
-We will know exactly the number of active sensor stations that we have at any given time. And we will know as well the desired refresh rate for sensors observations. With these two values and assuming that we can spread the number of sensor stations requests along the ideal refresh rate as suggested bellow, we will get an almost constant number of requests per second, that can be calculated just by dividing the number of sensors between its desired refresh rate. So, for example, for 10K sensors with a refresh rate of 20 seconds, we will get **~500 requests per second**.
+We will know exactly the number of active sensor stations that we have at any given time. And we will know as well the desired refresh rate for sensors observations. With these two values and assuming that we can spread the number of sensor stations requests along the ideal refresh rate as suggested [bellow](https://github.com/mozilla-sensorweb/sensorweb-wiki/wiki/SensorWeb-cloud#strategies-to-reduce-the-number-of-requests-per-second), we will get an almost constant number of requests per second, that can be calculated just by dividing the number of sensors between its desired refresh rate. So, for example, for 10K sensors with a refresh rate of 20 seconds, we will get **~500 requests per second**.
 
 Sensor stations will be using the SensorThings API to push their observations to the cloud. Looking at SensorUp's playground requests
 
