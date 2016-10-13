@@ -118,20 +118,23 @@ Cache-Control: no-cache
 The above request has a header of 0.556KB and a body of 0.333KB. Apart from the PM2.5 sensor air quality readings we want to get humidity and temperature. So let's say that each observation request takes ~1KB. These requests generates a response of size ~2.62KB (0.333KB for the body and 2.29KB for the headers) that we can round to ~3KB. 
 If we take the number of RPS described above (~500 RPS) we get:
 
-* **Data transfer in: ~13.5GB/month**
-* **Data transfer out: ~40.5GB/month**
+* **Data transfer in: ~13.5GB/month**.
+* **Data transfer out: ~40.5GB/month**.
 
 These numbers are only for sensor stations pushing their observations. They don't include sensor management related requests, although this kind of requests should not increase the numbers significantly.
 
 #### User requests
-Estimating the number of user requests per second is harder. We don't know how many users will access SW or how frequent their accesses will be. We can just make some assumptions based on the desired number of daily active users (DAU) after 3 months in production: 10K DAU.
+Estimating the number of user requests per second is harder. We don't know how many users will access SW or how frequent their usage will be. We don't know either how much traffic every user generates cause we haven't built our client apps yet. We can just make some assumptions based on the desired number of daily active users (DAU) after 3 months in production: 10K DAU. And take the [first pilot's](http://sensorweb.io/index.html) web client as a starting point for these estimations.
 
-Assuming that we develop a web client similar to the one we built for the [first pilot](http://sensorweb.io/index.html), we can expect ~2.8MB of data transferred out from the server to the client. That means that we can expect an out traffic of **~820GB/month**.
+Let's assume as well that these DAU use our web client 3 times a day. That give us a total of 30K accesses per day. For each load the current pilot generates ~95 requests, that we can round to 100. These requests generate an out traffic of ~2.8MB. This means that we can expect:
 
-This number assumes a worst case scenario where all the requests come from a web client and no caching technique is applied. In this scenario every request involves transferring the whole set of data. Note that we can expect that the numbers will be significantly reduced just by the usage of the browser cache and 
+* Requests Per Second: **~35 RPS**.
+* Data transfer out: **~820GB/month**.
+
+These numbers are big because they assume a worst case scenario where all the requests come from a web client and no caching technique is applied. In this scenario every request involves transferring the whole set of data. Note that we can expect that the numbers will be significantly reduced just by the usage of the browser cache and 
 can be reduced even more if we implement [offline support](https://github.com/mozilla-sensorweb/sensorweb-wiki/wiki/SensorWeb-cloud/_edit#web-app) via Service Workers and Cache as suggested bellow.
 
-Just by relying on the browser HTTP cache, we can reduce the [data transferred](https://tools.pingdom.com/#!/c35WTx/https://sensorweb.io/sensor.html?id=H1Xu-mxB) in almost half of the previous size: ~1.6MB. That means a traffic of **~460GB/month**.
+Just by relying on the browser HTTP cache, we can reduce the [data transferred](https://tools.pingdom.com/#!/c35WTx/https://sensorweb.io/sensor.html?id=H1Xu-mxB) in almost half of the previous size: ~1.6MB. That means an out traffic of **~460GB/month**.
 
 ### Storage cost per sensor station
 TBD
