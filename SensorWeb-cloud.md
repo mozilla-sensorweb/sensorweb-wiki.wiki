@@ -139,7 +139,7 @@ Just by relying on the browser HTTP cache, we can reduce the [data transferred](
 ### Storage cost per sensor station
 Taking [Gost](https://github.com/Geodan/gost) data model as a base, we need ~17Mb just to host a PostgresSQL/PostGIS database with the SensorThings API schema. Registering a single sensor station (including creating a [Datastream](http://docs.opengeospatial.org/is/15-078r6/15-078r6.html#28), [Location](http://docs.opengeospatial.org/is/15-078r6/15-078r6.html#26), etc. for it) takes ~3.6Kb. So to store 10K sensor stations we need at least ~57Mb (17Mb + 36Mb) of storage.
 
-For each observation coming from these sensor stations we need ~0.24 Kb more. As described above, for each sensor station we expect ~500RPS. This gives a requirement **per sensor station** of:
+For each observation coming from these sensor stations we need ~0.24 Kb more. As described [above](https://github.com/mozilla-sensorweb/sensorweb-wiki/wiki/SensorWeb-cloud#requests-per-second-rps), for each sensor station we expect ~500RPS. This gives a requirement **per sensor station** of:
 
 * **~10.4Mb/day == ~311Mb/month**
 
