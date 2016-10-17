@@ -148,7 +148,7 @@ And for **10K sensor stations**:
 * **~311Gb/month**
 
 ### AWS cost simulation
-TBD
+[Monthly AWS cost simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-3363FFFE-B1F4-4E14-B776-8B59A20048C7&r=IAD)
 
 ## Strategies to reduce the number of requests per second
 Given that we control part of the clients that will be making requests to our cloud services, we can implement some strategies to reduce the number of these requests.
