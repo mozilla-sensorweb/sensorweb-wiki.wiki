@@ -21,17 +21,13 @@ SensorUp's API sandbox.
 
 ### SensorThings API test suite implementation.
 
-There's a [specification](http://opengeospatial.github.io/ets-sta10/) for a suite of conformance tests. It would be great to have
-them in place before starting the work in our own SensorThings API implementation.
-And it makes sense to have them after building the SensorUp sandbox wrapper, so we
-can test our own tests.
+There's a [specification](http://opengeospatial.github.io/ets-sta10/) for a suite of conformance tests. And a [reference implementation](https://github.com/opengeospatial/ets-sta10) of it. This implementation needs to be run with OGC's [TEAM Engine] tool. It would be great to have them running in our CI environment before starting the work in our own SensorThings API implementation.
 
 <strong>Estimation: 1 week.</strong>
 
 ### SensorThings API implementation.
 
-This task needs a deeper analysis of the API specification that I didn't do yet,
-so I can't really tell about the smaller tasks.
+This task needs a deeper analysis of the API specification that I didn't do yet, so I can't really tell about the smaller tasks.
 
 <strong>Estimation: 12 weeks</strong>
 
@@ -74,6 +70,11 @@ sensors. Basic authentication is also done, but we need to move to something mor
 (likely FxA OAuth, with session management).
 
 <strong>Estimation: 6 weeks.</strong>
+
+### MQTT Extension
+In addition to support HTTP protocol, a SensorThings service may support MQTT protocol to enhance the SensorThings service publish and subscribe capabilities.
+
+<strong>Estimation: 4 weeks.</strong>
 
 ### Others
 
