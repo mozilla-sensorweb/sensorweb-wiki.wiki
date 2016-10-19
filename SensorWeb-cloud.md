@@ -125,12 +125,12 @@ Taking different refresh rates for sensor observations and cloud data and using 
 
 | Observations frequency | Cloud refresh frequency  | RPS  | Data transferred in | Data transferred out |
 |:----------------------:| :-----------------------:|:----:|:-------------------:|:--------------------:|
-| 1 minute               | 1 hour                   | 2.77 | ~275.5 GB/month     | ~287.6 GB/month      |
-| 1 minute               | 24 hours                 | 0.11 | ~141.7 GB/month     | ~142.2 GB/month      |
-| 3 minutes              | 1 hour                   | 2.77 | ~184.9 GB/month     | ~196.8 GB/month      |
-| 3 minutes              | 24 hours                 | 0.11 | ~51.1 GB/month      | ~51.6 GB/month       |
-| 5 minutes              | 1 hour                   | 2.77 | ~166.7 GB/month     | ~178.8 GB/month      |
-| 5 minutes              | 24 hours                 | 0.11 | ~33.0 GB/month      | ~33.5 GB/month       |
+| 1 minute               | 1 hour                   | 2.77 | ~168.5 GB/month     | ~180.6 GB/month      |
+| 1 minute               | 24 hours                 | 0.11 | ~164.9 GB/month     | ~165.4 GB/month      |
+| 3 minutes              | 1 hour                   | 2.77 | ~58.7 GB/month      | ~70.7 GB/month       |
+| 3 minutes              | 24 hours                 | 0.11 | ~55.1 GB/month      | ~55.6 GB/month       |
+| 5 minutes              | 1 hour                   | 2.77 | ~36.7 GB/month      | ~48.7 GB/month       |
+| 5 minutes              | 24 hours                 | 0.11 | ~33.1 GB/month      | ~33.6 GB/month       |
 
 These numbers are only for sensor stations pushing their observations. They don't include sensor management related requests, although this kind of requests should not increase the numbers significantly.
 
@@ -165,11 +165,11 @@ For each observation coming from a sensor station we need ~0.24 Kb more. Running
 
 | Observations frequency | Cloud refresh frequency  | Estimated cost     | AWS simulation       |
 |:----------------------:| :-----------------------:|:------------------:|:--------------------:|
-| 1 minute               | 1 hour                   |~1166 $/month       | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-362BDD33-C729-47BA-9C23-4292E5F9B3D2&r=IAD)       |
-| 1 minute               | 24 hours                 |~1150 $/month       | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-FBAA58CB-5CCE-4CCF-8498-A0AE2029A907&r=IAD)       |
-| 3 minutes              | 1 hour                   |~811 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-CA9E805E-C62C-4328-90E2-500C347670E2&r=IAD)       |
-| 3 minutes              | 24 hours                 |~796 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-23C70302-F333-4802-8241-7E039FEC86B3&r=IAD)       |
-| 5 minutes              | 1 hour                   |~740 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-105BA7AC-E499-49C4-9152-E12CB95126D2&r=IAD)       |
+| 1 minute               | 1 hour                   |~1154 $/month       | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-363CA5C4-D04E-4626-8C97-9957EC94489B&r=IAD)       |
+| 1 minute               | 24 hours                 |~1152 $/month       | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-A64D1A15-319F-430A-9F17-C8DE31B7641B&r=IAD)       |
+| 3 minutes              | 1 hour                   |~797 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-DC2D576B-90FA-46FB-81D0-66A684159303&r=IAD)       |
+| 3 minutes              | 24 hours                 |~796 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-88062D94-B49F-42EE-96B7-3E2B9249FF1C&r=IAD)       |
+| 5 minutes              | 1 hour                   |~726 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-8179FCCD-D393-48D3-9EDA-53AFCFA5F380&r=IAD)       |
 | 5 minutes              | 24 hours                 |~725 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-4E970BF7-899D-4FB3-8588-812B66AE9ABA&r=IAD)       |
 
 These simulations assume storage requirements for a year. Running the service for a longer time without a data purge strategy will increase monthly costs.
