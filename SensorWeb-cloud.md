@@ -95,9 +95,12 @@ simpler approach.
 
 ## Service cost estimate
 
+### Tool
+[Tool to calculate bandwith and storage requirements](https://ferjm.github.io/cloud-cost-estimator/).
+
 ### Requests per second (RPS)
 #### Sensor stations requests
-We will know exactly the number of active sensor stations that we have at any given time. And we will know as well the desired refresh rate for sensors observations. With these two values and assuming that we can spread the number of sensor stations requests along the ideal refresh rate as suggested [bellow](https://github.com/mozilla-sensorweb/sensorweb-wiki/wiki/SensorWeb-cloud#strategies-to-reduce-the-number-of-requests-per-second), we will get an almost constant number of requests per second, that can be calculated just by dividing the number of sensors between its desired refresh rate. So, for example, for 10K sensors with a refresh rate of 20 seconds, we will get **~500 requests per second**.
+We will know exactly the number of active sensor stations that we have at any given time. And we will know as well the desired refresh rate for sensors observations. With these two values and assuming that we can spread the number of sensor stations requests along the ideal refresh rate as suggested [bellow](https://github.com/mozilla-sensorweb/sensorweb-wiki/wiki/SensorWeb-cloud#strategies-to-reduce-the-number-of-requests-per-second), we will get an almost constant number of requests per second, that can be calculated just by dividing the number of sensors between its desired refresh rate.
 
 Sensor stations will be using the SensorThings API to push their observations to the cloud. Looking at SensorUp's playground requests
 
@@ -117,10 +120,17 @@ Cache-Control: no-cache
 ```
 
 The above request has a header of 0.556KB and a body of 0.333KB. Apart from the PM2.5 sensor air quality readings we want to get humidity and temperature. So let's say that each observation request takes ~1KB. These requests generates a response of size ~2.62KB (0.333KB for the body and 2.29KB for the headers) that we can round to ~3KB. 
-If we take the number of RPS described above (~500 RPS) we get:
 
-* **Data transfer in: ~13.5GB/month**.
-* **Data transfer out: ~40.5GB/month**.
+Taking different refresh rates for sensor observations and cloud data and using the [estimator tool](https://ferjm.github.io/cloud-cost-estimator/) we get these numbers:
+
+| Observations frequency | Cloud refresh frequency  | RPS  | Data transferred in | Data transferred out |
+|:----------------------:| :-----------------------:|:----:|:-------------------:|:--------------------:|
+| 1 minute               | 1 hour                   | 2.77 | ~275.5 GB/month     | ~287.6 GB/month      |
+| 1 minute               | 24 hours                 | 0.11 | ~141.7 GB/month     | ~142.2 GB/month      |
+| 3 minutes              | 1 hour                   | 2.77 | ~184.9 GB/month     | ~196.8 GB/month      |
+| 3 minutes              | 24 hours                 | 0.11 | ~51.1 GB/month      | ~51.6 GB/month       |
+| 5 minutes              | 1 hour                   | 2.77 | ~166.7 GB/month     | ~178.8 GB/month       |
+| 5 minutes              | 24 hours                 | 0.11 | ~33.0 GB/month      | ~33.5 GB/month       |
 
 These numbers are only for sensor stations pushing their observations. They don't include sensor management related requests, although this kind of requests should not increase the numbers significantly.
 
