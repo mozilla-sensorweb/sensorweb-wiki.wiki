@@ -171,7 +171,7 @@ For each observation coming from a sensor station we need ~0.24 Kb more. Running
 
 | Observations frequency | Cloud refresh frequency  | Estimated cost     | AWS simulation       |
 |:----------------------:| :-----------------------:|:------------------:|:--------------------:|
-| 1 minute               | 5 minutes                |~1171 $/month       | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-363CA5C4-D04E-4626-8C97-9957EC94489B&r=IAD)       |
+| 1 minute               | 5 minutes                |~1171 $/month       | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-3BA27E80-8D56-43B8-8BC4-69CF6F5AE964&r=IAD)       |
 | 1 minute               | 1 hour                   |~1154 $/month       | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-363CA5C4-D04E-4626-8C97-9957EC94489B&r=IAD)       |
 | 1 minute               | 24 hours                 |~1152 $/month       | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-A64D1A15-319F-430A-9F17-C8DE31B7641B&r=IAD)       |
 | 3 minutes              | 5 minutes                |~815 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-17E159DA-00B0-47A8-BAB1-D780B24AD89F&r=IAD)       |
