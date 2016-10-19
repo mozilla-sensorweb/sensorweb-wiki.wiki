@@ -129,7 +129,7 @@ Taking different refresh rates for sensor observations and cloud data and using 
 | 1 minute               | 24 hours                 | 0.11 | ~141.7 GB/month     | ~142.2 GB/month      |
 | 3 minutes              | 1 hour                   | 2.77 | ~184.9 GB/month     | ~196.8 GB/month      |
 | 3 minutes              | 24 hours                 | 0.11 | ~51.1 GB/month      | ~51.6 GB/month       |
-| 5 minutes              | 1 hour                   | 2.77 | ~166.7 GB/month     | ~178.8 GB/month       |
+| 5 minutes              | 1 hour                   | 2.77 | ~166.7 GB/month     | ~178.8 GB/month      |
 | 5 minutes              | 24 hours                 | 0.11 | ~33.0 GB/month      | ~33.5 GB/month       |
 
 These numbers are only for sensor stations pushing their observations. They don't include sensor management related requests, although this kind of requests should not increase the numbers significantly.
@@ -137,28 +137,41 @@ These numbers are only for sensor stations pushing their observations. They don'
 #### User requests
 Estimating the number of user requests per second is harder. We don't know how many users will access SW or how frequent their usage will be. We don't know either how much traffic every user generates cause we haven't built our client apps yet. We can just make some assumptions based on the desired number of daily active users (DAU) after 3 months in production: 10K DAU. And take the [first pilot's](http://sensorweb.io/index.html) web client as a starting point for these estimations.
 
-Let's assume as well that these DAU use our web client 3 times a day. That give us a total of 30K accesses per day. For each load the current pilot generates ~95 requests, that we can round to 100. These requests generate an out traffic of ~2.8MB. This means that we can expect:
+Let's assume as well that these DAU use our web client 3 times a day. That give us a total of 30K accesses per day. For each load the current pilot generates ~95 requests, that we can round to 100. These requests generate a total traffic of ~2.8MB. This means that we can expect:
 
 * Requests Per Second: **~35 RPS**.
-* Data transfer out: **~820GB/month**.
+* Data transferred: **~0.08 MB/second** == **~210GB/month**.
 
-These numbers are big because they assume a worst case scenario where all the requests come from a web client and no caching technique is applied. In this scenario every request involves transferring the whole set of data. Note that we can expect that the numbers will be significantly reduced just by the usage of the browser cache and 
+These numbers are big because they assume a worst case scenario where all the requests come from a web client and no caching technique is applied. In this scenario every request involves transferring the whole set of assets. Note that we can expect that the numbers will be significantly reduced just by the usage of the browser cache and 
 can be reduced even more if we implement [offline support](https://github.com/mozilla-sensorweb/sensorweb-wiki/wiki/SensorWeb-cloud/_edit#web-app) via Service Workers and Cache as suggested bellow.
 
-Just by relying on the browser HTTP cache, we can reduce the [data transferred](https://tools.pingdom.com/#!/c35WTx/https://sensorweb.io/sensor.html?id=H1Xu-mxB) in almost half of the previous size: ~1.6MB. That means an out traffic of **~460GB/month**.
+Just by relying on the browser HTTP cache, we can reduce the [data transferred](https://tools.pingdom.com/#!/c35WTx/https://sensorweb.io/sensor.html?id=H1Xu-mxB) in almost half of the previous size: ~1.6MB. That means a total traffic of **~120GB/month**.
 
 ### Storage cost per sensor station
 Taking [Gost](https://github.com/Geodan/gost) data model as a base, we need ~17Mb just to host a PostgresSQL/PostGIS database with the SensorThings API schema. Registering a single sensor station (including creating a [Datastream](http://docs.opengeospatial.org/is/15-078r6/15-078r6.html#28), [Location](http://docs.opengeospatial.org/is/15-078r6/15-078r6.html#26), etc. for it) takes ~3.6Kb. So to store 10K sensor stations we need at least ~57Mb (17Mb + 36Mb) of storage. This number is small enough that we can ignore it for now. What really makes the storage size increase are the observations coming from the sensor stations.
 
-For each observation coming from a sensor station we need ~0.24 Kb more. As described [above](https://github.com/mozilla-sensorweb/sensorweb-wiki/wiki/SensorWeb-cloud#requests-per-second-rps), for 10k sensor station we expect ~500RPS. So for each sensor station we will be storing ~1.03Mb per day. This gives as a total per sensor of:
+For each observation coming from a sensor station we need ~0.24 Kb more. Running the [estimator tool](https://ferjm.github.io/cloud-cost-estimator/) with six different values for observations and cloud refresh rates we get these numbers:
 
-* **~1.04Mb/day == ~31.1Mb/month**
-
-And for **10K sensor stations**:
-
-* **~311Gb/month**
+| Observations frequency | Cloud refresh frequency  | Storage per sensor | Total storage        |
+|:----------------------:| :-----------------------:|:------------------:|:--------------------:|
+| 1 minute               | 1 hour                   |~10.1 MB/month      | ~98.9 GB/month       |
+| 1 minute               | 24 hours                 |~10.1 MB/month      | ~98.9 GB/month       |
+| 3 minutes              | 1 hour                   |~3.4 MB/month       | ~32.9 GB/month       |
+| 3 minutes              | 24 hours                 |~3.4 MB/month       | ~32.9 GB/month       |
+| 5 minutes              | 1 hour                   |~2.0 MB/month       | ~19.7 GB/month       |
+| 5 minutes              | 24 hours                 |~2.0 MB/month       | ~19.7 GB/month       |
 
 ### AWS cost simulation
+
+| Observations frequency | Cloud refresh frequency  | Estimated cost     | AWS simulation       |
+|:----------------------:| :-----------------------:|:------------------:|:--------------------:|
+| 1 minute               | 1 hour                   |~785 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-6F5F29B5-6D1C-4160-AE4B-F0765C3CDEFA&r=IAD)       |
+| 1 minute               | 24 hours                 |~769 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-123017A5-B25B-4556-A541-836F9F245AD8&r=IAD)       |
+| 3 minutes              | 1 hour                   |~3.4 MB/month       | [simulation]()       |
+| 3 minutes              | 24 hours                 |~3.4 MB/month       | [simulation]()       |
+| 5 minutes              | 1 hour                   |~2.0 MB/month       | [simulation]()       |
+| 5 minutes              | 24 hours                 |~2.0 MB/month       | [simulation]()       |
+
 [Monthly AWS cost simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-3363FFFE-B1F4-4E14-B776-8B59A20048C7&r=IAD)
 
 ## Strategies to reduce the number of requests per second
