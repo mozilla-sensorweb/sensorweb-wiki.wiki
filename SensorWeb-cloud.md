@@ -161,18 +161,18 @@ For each observation coming from a sensor station we need ~0.24 Kb more. Running
 | 5 minutes              | 1 hour                   |~2.0 MB/month       | ~19.7 GB/month       |
 | 5 minutes              | 24 hours                 |~2.0 MB/month       | ~19.7 GB/month       |
 
-### AWS cost simulation
+### AWS cost simulations
 
 | Observations frequency | Cloud refresh frequency  | Estimated cost     | AWS simulation       |
 |:----------------------:| :-----------------------:|:------------------:|:--------------------:|
-| 1 minute               | 1 hour                   |~785 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-6F5F29B5-6D1C-4160-AE4B-F0765C3CDEFA&r=IAD)       |
-| 1 minute               | 24 hours                 |~769 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-123017A5-B25B-4556-A541-836F9F245AD8&r=IAD)       |
-| 3 minutes              | 1 hour                   |~3.4 MB/month       | [simulation]()       |
-| 3 minutes              | 24 hours                 |~3.4 MB/month       | [simulation]()       |
-| 5 minutes              | 1 hour                   |~2.0 MB/month       | [simulation]()       |
-| 5 minutes              | 24 hours                 |~2.0 MB/month       | [simulation]()       |
+| 1 minute               | 1 hour                   |~1166 $/month       | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-362BDD33-C729-47BA-9C23-4292E5F9B3D2&r=IAD)       |
+| 1 minute               | 24 hours                 |~1150 $/month       | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-FBAA58CB-5CCE-4CCF-8498-A0AE2029A907&r=IAD)       |
+| 3 minutes              | 1 hour                   |~811 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-CA9E805E-C62C-4328-90E2-500C347670E2&r=IAD)       |
+| 3 minutes              | 24 hours                 |~796 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-23C70302-F333-4802-8241-7E039FEC86B3&r=IAD)       |
+| 5 minutes              | 1 hour                   |~740 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-105BA7AC-E499-49C4-9152-E12CB95126D2&r=IAD)       |
+| 5 minutes              | 24 hours                 |~725 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-4E970BF7-899D-4FB3-8588-812B66AE9ABA&r=IAD)       |
 
-[Monthly AWS cost simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-3363FFFE-B1F4-4E14-B776-8B59A20048C7&r=IAD)
+These simulations assume storage requirements for a year. Running the service for a longer time without a data purge strategy will increase monthly costs.
 
 ## Strategies to reduce the number of requests per second
 Given that we control part of the clients that will be making requests to our cloud services, we can implement some strategies to reduce the number of these requests.
