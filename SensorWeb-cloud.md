@@ -125,10 +125,13 @@ Taking different refresh rates for sensor observations and cloud data and using 
 
 | Observations frequency | Cloud refresh frequency  | RPS  | Data transferred in | Data transferred out |
 |:----------------------:| :-----------------------:|:----:|:-------------------:|:--------------------:|
+| 1 minute               | 5 minutes                | 33.3 | ~210.11GB/month     | ~353.4 GB/month      |
 | 1 minute               | 1 hour                   | 2.77 | ~168.5 GB/month     | ~180.6 GB/month      |
 | 1 minute               | 24 hours                 | 0.11 | ~164.9 GB/month     | ~165.4 GB/month      |
+| 3 minutes              | 5 minutes                | 33.3 | ~100.2 GB/month     | ~243.6 GB/month      |
 | 3 minutes              | 1 hour                   | 2.77 | ~58.7 GB/month      | ~70.7 GB/month       |
 | 3 minutes              | 24 hours                 | 0.11 | ~55.1 GB/month      | ~55.6 GB/month       |
+| 5 minutes              | 5 minutes                | 33.3 | ~78.2 GB/month      | ~221.6 GB/month      |
 | 5 minutes              | 1 hour                   | 2.77 | ~36.7 GB/month      | ~48.7 GB/month       |
 | 5 minutes              | 24 hours                 | 0.11 | ~33.1 GB/month      | ~33.6 GB/month       |
 
@@ -154,10 +157,13 @@ For each observation coming from a sensor station we need ~0.24 Kb more. Running
 
 | Observations frequency | Cloud refresh frequency  | Storage per sensor | Total storage        |
 |:----------------------:| :-----------------------:|:------------------:|:--------------------:|
+| 1 minute               | 5 minutes                |~10.1 MB/month      | ~98.9 GB/month       |
 | 1 minute               | 1 hour                   |~10.1 MB/month      | ~98.9 GB/month       |
 | 1 minute               | 24 hours                 |~10.1 MB/month      | ~98.9 GB/month       |
+| 3 minutes              | 5 minutes                |~3.4 MB/month       | ~32.9 GB/month       |
 | 3 minutes              | 1 hour                   |~3.4 MB/month       | ~32.9 GB/month       |
 | 3 minutes              | 24 hours                 |~3.4 MB/month       | ~32.9 GB/month       |
+| 5 minutes              | 5 minutes                |~2.0 MB/month       | ~19.7 GB/month       |
 | 5 minutes              | 1 hour                   |~2.0 MB/month       | ~19.7 GB/month       |
 | 5 minutes              | 24 hours                 |~2.0 MB/month       | ~19.7 GB/month       |
 
@@ -165,10 +171,13 @@ For each observation coming from a sensor station we need ~0.24 Kb more. Running
 
 | Observations frequency | Cloud refresh frequency  | Estimated cost     | AWS simulation       |
 |:----------------------:| :-----------------------:|:------------------:|:--------------------:|
+| 1 minute               | 5 minutes                |~1171 $/month       | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-363CA5C4-D04E-4626-8C97-9957EC94489B&r=IAD)       |
 | 1 minute               | 1 hour                   |~1154 $/month       | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-363CA5C4-D04E-4626-8C97-9957EC94489B&r=IAD)       |
 | 1 minute               | 24 hours                 |~1152 $/month       | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-A64D1A15-319F-430A-9F17-C8DE31B7641B&r=IAD)       |
+| 3 minutes              | 5 minutes                |~815 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-17E159DA-00B0-47A8-BAB1-D780B24AD89F&r=IAD)       |
 | 3 minutes              | 1 hour                   |~797 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-DC2D576B-90FA-46FB-81D0-66A684159303&r=IAD)       |
 | 3 minutes              | 24 hours                 |~796 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-88062D94-B49F-42EE-96B7-3E2B9249FF1C&r=IAD)       |
+| 5 minutes              | 5 minutes                |~743 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-B2E3E304-961B-47E7-8C53-B4778C26FA3A&r=IAD)       |
 | 5 minutes              | 1 hour                   |~726 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-8179FCCD-D393-48D3-9EDA-53AFCFA5F380&r=IAD)       |
 | 5 minutes              | 24 hours                 |~725 $/month        | [simulation](https://calculator.s3.amazonaws.com/index.html#key=calc-4E970BF7-899D-4FB3-8588-812B66AE9ABA&r=IAD)       |
 
