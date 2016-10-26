@@ -1,3 +1,3 @@
 The nRF51822 is a Cortex-M0 microprocessor with 16/32K of RAM and 128K/256K of flash.
 
-There is a [DFU bootloader](https://devzone.nordicsemi.com/documentation/nrf51/4.2.0/html/group__ble__sdk__app__bootloader.html) available which will accept firmware images over UART
+I also discovered some open-source software called [swddude](https://github.com/cbiffle/swddude) which can be used to program the nRF51822 using the SWD interface (2 wires). It is also possible to do semi-hosting using the SWD interface which would allow debug output from the nRF51822 to be collected by the CC3200.
