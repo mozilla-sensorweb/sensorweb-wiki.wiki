@@ -8,7 +8,7 @@
 * [CC32xx Wiki](http://processors.wiki.ti.com/index.php/CC31xx_%26_CC32xx)
 
 ## Flashing using cc3200tool
-* Under linux, run (cc3200-serial.sh)[https://github.com/mozilla-sensorweb/sensorweb-firmware/blob/master/cc3200-serial.sh] (found in the sersorweb-firmware repository). This will install a file called 49-cc3200.rules into /etc/udev/rules.d
+* Under linux, run [cc3200-serial.sh](https://github.com/mozilla-sensorweb/sensorweb-firmware/blob/master/cc3200-serial.sh) (found in the sersorweb-firmware repository). This will install a file called 49-cc3200.rules into /etc/udev/rules.d, and cause /dev/ttyUSB0 and /dev/ttyUSB1 to be created.
 * sudo pip install git+git://github.com/ALLTERCO/cc3200tool.git
 * You can now flash using:
 ```
