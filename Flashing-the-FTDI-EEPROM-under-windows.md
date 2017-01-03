@@ -1,0 +1,3 @@
+FTDI provides a utility called [FT_PROG](http://www.ftdichip.com/Support/Utilities.htm#FT_PROG) which can be used under Windows (user manual available at the link provided).
+
+TI provides an [FT_PROG template](http://processors.wiki.ti.com/index.php/CC31xx_%26_CC32xx_FTDI_Flashing) for the CC3200 LaunchPad board, along with some instructions. You'll want to use the template from the [CC3200 LP3 DUAL](http://processors.wiki.ti.com/index.php/File:CC3200_LP3_DUAL.zip) zipfile.
